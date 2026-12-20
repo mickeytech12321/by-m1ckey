@@ -448,30 +448,25 @@
         function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
         function host(u){try{return new URL(u).hostname}catch(e){return ''}}
         function initials(t){return String(t||'?').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
-        var ART={
-          'bible-together':{b:'b-bible',init:'BT',glyph:'&#10013;',quote:'&ldquo;Read together. Grow together.&rdquo;',feats:['Daily readings','Synaxarium','Groups','Arabic / English','Offline'],visit:'Visit Bible Together'},
-          'pocketledger':{b:'b-pocket',init:'PL',glyph:'&#8372;',quote:'Your money, in your pocket.',feats:['Web + Android','Budgets &amp; goals','AI receipt OCR','Account sync'],visit:'Visit PocketLedger'},
-          'question-roulette':{b:'b-roulette',init:'QR',glyph:'?',quote:'&ldquo;One question. One chance. No dodging.&rdquo;',feats:['Arabic packs','Online rooms','Finger picker'],visit:'Play now'},
-          'guess-the-number':{b:'b-guess',init:'42',glyph:'#',quote:'How fast can you crack it?',feats:['Solo','Same phone','Online'],visit:'Play now'},
-          'mikey-store':{b:'b-store',init:'MS',glyph:'&#9733;',visit:'Visit store'},
-          'cashu':{b:'b-cashu',init:'CU',glyph:'$',visit:'Open CashU'}
-        };
+        var BANNERS={'bible-together':['b-bible','BT','&#10013;'],'pocketledger':['b-pocket','PL','&#8372;'],'question-roulette':['b-roulette','QR','?'],'guess-the-number':['b-guess','42','#'],'mikey-store':['b-store','MS','&#9733;'],'cashu':['b-cashu','CU','$']};
+        var GLYPH={app:'&#10022;',game:'?',store:'&#9733;',web:'&#8599;'};
         function catOf(p){return p.category==='game'?'games':(p.category==='app'?'apps':'web')}
+        function visitOf(p){return p.category==='game'?'Play now':p.category==='store'?'Visit store':p.category==='app'?'Visit '+p.title:'Open '+p.title}
         function card(p,big){
-          var a=ART[p.slug]||{b:'b-generic',init:initials(p.title),glyph:'&#8599;',visit:'Open project'};
+          var b=BANNERS[p.slug]||['b-generic',initials(p.title),GLYPH[p.category]||'&#8599;'];
           var tags=(p.tags||[]).map(esc).join(' &middot; ');
-          var feats=a.feats?'<div class="feats">'+a.feats.map(function(f){return '<span>'+f+'</span>'}).join('')+'</div>':'';
-          var quote=a.quote?'<p class="quote">'+a.quote+'</p>':'';
-          var img=p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<span class="init">'+esc(a.init)+'</span><span class="glyph" aria-hidden="true">'+a.glyph+'</span>';
+          var feats=(p.feats&&p.feats.length)?'<div class="feats">'+p.feats.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>':'';
+          var quote=p.quote?'<p class="quote">&ldquo;'+esc(p.quote)+'&rdquo;</p>':'';
+          var img=p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<span class="init">'+esc(b[1])+'</span><span class="glyph" aria-hidden="true">'+b[2]+'</span>';
           return '<a class="card'+(big?' big':'')+' reveal" data-cat="'+catOf(p)+'" href="'+esc(p.url)+'" target="_blank" rel="noopener">'
-            +'<div class="banner '+a.b+'">'+img+'</div><div class="body">'
+            +'<div class="banner '+b[0]+'">'+img+'</div><div class="body">'
             +'<span class="tag'+(p.featured?' hot':'')+'">'+tags+'</span><h3>'+esc(p.title)+'</h3>'+quote
             +'<p>'+esc(p.description)+'</p>'+feats
-            +'<span class="visit">'+esc(a.visit)+' <span class="arr" aria-hidden="true">&#8599;</span><small>'+esc(host(p.url))+'</small></span>'
+            +'<span class="visit">'+esc(visitOf(p))+' <span class="arr" aria-hidden="true">&#8599;</span><small>'+esc(host(p.url))+'</small></span>'
             +'</div></a>';
         }
         function reapplyFilter(){var b=document.querySelector('.filters button[aria-pressed="true"]');if(b)b.click()}
-        sbGet('projects?published=eq.true&show_on_hub=eq.true&order=sort_order&select=slug,title,description,url,tags,category,featured,image_url').then(function(rows){
+        sbGet('projects?published=eq.true&show_on_hub=eq.true&order=sort_order&select=slug,title,description,quote,url,tags,feats,category,featured,image_url').then(function(rows){
           if(!rows.length)return;
           var f=rows.filter(function(p){return p.featured}), g=rows.filter(function(p){return !p.featured&&p.category==='game'}), w=rows.filter(function(p){return !p.featured&&p.category!=='game'});
           var gf=document.getElementById('gridFeatured'), gg=document.getElementById('gridGames'), gw=document.getElementById('gridWeb');
