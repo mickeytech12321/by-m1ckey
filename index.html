@@ -135,6 +135,7 @@
       .b-cv{background:linear-gradient(135deg,#c7d2fe,#e0e7ff 60%,#ede9fe)}
       .b-cv .init{color:var(--accent);text-shadow:none}
       .b-cv .glyph{color:rgba(99,102,241,.14)}
+      .b-generic{background:linear-gradient(135deg,#6366f1,#7c3aed 60%,#a855f7)}
       .card .body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
       .tag{align-self:flex-start;padding:5px 11px;border-radius:7px;border:1px solid var(--line);
         background:var(--chip);font-size:11.5px;font-weight:700;letter-spacing:.08em;
@@ -270,7 +271,7 @@
       <section id="featured" data-section>
         <div class="sec-head"><h2>Featured</h2></div>
         <p class="sec-sub">The two projects I build and maintain every day. <span class="ar" dir="rtl" lang="ar">أهم مشروعين عندي.</span></p>
-        <div class="grid">
+        <div class="grid" id="gridFeatured">
           <a class="card big reveal" data-cat="apps" href="https://bible-together-by-m1ckey.vercel.app" target="_blank" rel="noopener">
             <div class="banner b-bible"><span class="init">BT</span><span class="glyph" aria-hidden="true">&#10013;</span></div>
             <div class="body">
@@ -300,7 +301,7 @@
       <section id="games" data-section>
         <div class="sec-head"><h2>Games</h2></div>
         <p class="sec-sub">Made to play with friends &mdash; on one phone or online. <span class="ar" dir="rtl" lang="ar">العب مع صحابك.</span></p>
-        <div class="grid">
+        <div class="grid" id="gridGames">
           <a class="card reveal" data-cat="games" href="https://el4elagameroulette.vercel.app" target="_blank" rel="noopener">
             <div class="banner b-roulette"><span class="init">QR</span><span class="glyph" aria-hidden="true">?</span></div>
             <div class="body">
@@ -330,7 +331,7 @@
       <section id="websites" data-section>
         <div class="sec-head"><h2>Websites &amp; Stores</h2></div>
         <p class="sec-sub">Stores, web apps, and my CV &mdash; everything else I run on the web.</p>
-        <div class="grid three">
+        <div class="grid three" id="gridWeb">
           <a class="card reveal" data-cat="web" href="https://mickey-store-egypt.vercel.app" target="_blank" rel="noopener">
             <div class="banner b-store"><span class="init">MS</span><span class="glyph" aria-hidden="true">&#9733;</span></div>
             <div class="body">
@@ -349,7 +350,7 @@
               <span class="visit">Open CashU <span class="arr" aria-hidden="true">&#8599;</span></span>
             </div>
           </a>
-          <a class="card reveal" data-cat="web" href="https://msickey-personal-cv.vercel.app" target="_blank" rel="noopener">
+          <a class="card reveal" id="cvCard" data-cat="web" href="https://msickey-personal-cv.vercel.app" target="_blank" rel="noopener">
             <div class="banner b-cv"><span class="init">CV</span><span class="glyph" aria-hidden="true">M.</span></div>
             <div class="body">
               <span class="tag">About</span>
@@ -365,7 +366,7 @@
       <section id="skills">
         <div class="sec-head"><h2>Skills</h2></div>
         <p class="sec-sub">The stack behind everything on this page.</p>
-        <div class="skills">
+        <div class="skills" id="skillsGrid">
           <div class="skill reveal">
             <div class="row"><h3>JavaScript / TypeScript</h3><span class="pct">95%</span></div>
             <p>Modern ES6+, TypeScript, Node.js ecosystem.</p>
@@ -387,7 +388,7 @@
       <section id="connect">
         <div class="sec-head"><h2>Let&rsquo;s Connect</h2></div>
         <p class="sec-sub">Find me, follow the projects, or just say hi. <span class="ar" dir="rtl" lang="ar">كلمني في أي وقت.</span></p>
-        <div class="connect">
+        <div class="connect" id="connectGrid">
           <a href="https://github.com/mickeytech12321" target="_blank" rel="noopener">
             <span><span class="name">GitHub &mdash; projects</span><span class="sub">@mickeytech12321</span></span>
             <span class="arr" aria-hidden="true">&#8599;</span>
@@ -438,6 +439,64 @@
           });
         });
 
+
+
+        /* Shared database (Supabase): projects/skills/socials render from the
+           same tables the CV reads. Static HTML above is the fallback. */
+        var SB={url:'https://pjgemzysdqukbgyfxspv.supabase.co',key:'sb_publishable_U4Vw3BS_ZSE56kPeo2x_qw_iM62KWa2'};
+        function sbGet(path){return fetch(SB.url+'/rest/v1/'+path,{headers:{apikey:SB.key}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+        function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+        function host(u){try{return new URL(u).hostname}catch(e){return ''}}
+        function initials(t){return String(t||'?').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
+        var ART={
+          'bible-together':{b:'b-bible',init:'BT',glyph:'&#10013;',quote:'&ldquo;Read together. Grow together.&rdquo;',feats:['Daily readings','Synaxarium','Groups','Arabic / English','Offline'],visit:'Visit Bible Together'},
+          'pocketledger':{b:'b-pocket',init:'PL',glyph:'&#8372;',quote:'Your money, in your pocket.',feats:['Web + Android','Budgets &amp; goals','AI receipt OCR','Account sync'],visit:'Visit PocketLedger'},
+          'question-roulette':{b:'b-roulette',init:'QR',glyph:'?',quote:'&ldquo;One question. One chance. No dodging.&rdquo;',feats:['Arabic packs','Online rooms','Finger picker'],visit:'Play now'},
+          'guess-the-number':{b:'b-guess',init:'42',glyph:'#',quote:'How fast can you crack it?',feats:['Solo','Same phone','Online'],visit:'Play now'},
+          'mikey-store':{b:'b-store',init:'MS',glyph:'&#9733;',visit:'Visit store'},
+          'cashu':{b:'b-cashu',init:'CU',glyph:'$',visit:'Open CashU'}
+        };
+        function catOf(p){return p.category==='game'?'games':(p.category==='app'?'apps':'web')}
+        function card(p,big){
+          var a=ART[p.slug]||{b:'b-generic',init:initials(p.title),glyph:'&#8599;',visit:'Open project'};
+          var tags=(p.tags||[]).join(' &middot; ');
+          var feats=a.feats?'<div class="feats">'+a.feats.map(function(f){return '<span>'+f+'</span>'}).join('')+'</div>':'';
+          var quote=a.quote?'<p class="quote">'+a.quote+'</p>':'';
+          var img=p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<span class="init">'+esc(a.init)+'</span><span class="glyph" aria-hidden="true">'+a.glyph+'</span>';
+          return '<a class="card'+(big?' big':'')+' reveal" data-cat="'+catOf(p)+'" href="'+esc(p.url)+'" target="_blank" rel="noopener">'
+            +'<div class="banner '+a.b+'">'+img+'</div><div class="body">'
+            +'<span class="tag'+(p.featured?' hot':'')+'">'+esc(tags)+'</span><h3>'+esc(p.title)+'</h3>'+quote
+            +'<p>'+esc(p.description)+'</p>'+feats
+            +'<span class="visit">'+esc(a.visit)+' <span class="arr" aria-hidden="true">&#8599;</span><small>'+esc(host(p.url))+'</small></span>'
+            +'</div></a>';
+        }
+        function reapplyFilter(){var b=document.querySelector('.filters button[aria-pressed="true"]');if(b)b.click()}
+        sbGet('projects?published=eq.true&show_on_hub=eq.true&order=sort_order&select=slug,title,description,url,tags,category,featured,image_url').then(function(rows){
+          if(!rows.length)return;
+          var f=rows.filter(function(p){return p.featured}), g=rows.filter(function(p){return !p.featured&&p.category==='game'}), w=rows.filter(function(p){return !p.featured&&p.category!=='game'});
+          var gf=document.getElementById('gridFeatured'), gg=document.getElementById('gridGames'), gw=document.getElementById('gridWeb');
+          if(f.length)gf.innerHTML=f.map(function(p){return card(p,true)}).join('');
+          if(g.length)gg.innerHTML=g.map(function(p){return card(p,false)}).join('');
+          if(w.length){var cv=document.getElementById('cvCard');gw.innerHTML=w.map(function(p){return card(p,false)}).join('');if(cv)gw.appendChild(cv)}
+          reapplyFilter();
+        }).catch(function(){});
+        sbGet('skills?published=eq.true&show_on_hub=eq.true&order=sort_order&select=name,level,description').then(function(rows){
+          if(!rows.length)return;
+          document.getElementById('skillsGrid').innerHTML=rows.map(function(s){
+            var lv=Math.max(0,Math.min(100,Number(s.level)||0));
+            return '<div class="skill reveal"><div class="row"><h3>'+esc(s.name)+'</h3><span class="pct">'+lv+'%</span></div><p>'+esc(s.description)+'</p><div class="track"><div class="fill" style="width:'+lv+'%"></div></div></div>';
+          }).join('');
+        }).catch(function(){});
+        sbGet('socials?published=eq.true&show_on_hub=eq.true&order=sort_order&select=label,url').then(function(rows){
+          if(!rows.length)return;
+          document.getElementById('connectGrid').innerHTML=rows.map(function(s){
+            var sub='Say hello', m;
+            if(/github/i.test(s.label)){m=/github\.com\/([^/]+)/.exec(s.url);sub=m?'@'+m[1]:'GitHub'}
+            else if(/linkedin/i.test(s.label))sub='Michael Samy Eshak';
+            else if(/whatsapp/i.test(s.label))sub='Chat with me';
+            return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener"><span><span class="name">'+esc(s.label)+'</span><span class="sub">'+esc(sub)+'</span></span><span class="arr" aria-hidden="true">&#8599;</span></a>';
+          }).join('');
+        }).catch(function(){});
 
         /* Scrollspy */
         var links={};
