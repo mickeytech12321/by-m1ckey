@@ -459,13 +459,13 @@
         function catOf(p){return p.category==='game'?'games':(p.category==='app'?'apps':'web')}
         function card(p,big){
           var a=ART[p.slug]||{b:'b-generic',init:initials(p.title),glyph:'&#8599;',visit:'Open project'};
-          var tags=(p.tags||[]).join(' &middot; ');
+          var tags=(p.tags||[]).map(esc).join(' &middot; ');
           var feats=a.feats?'<div class="feats">'+a.feats.map(function(f){return '<span>'+f+'</span>'}).join('')+'</div>':'';
           var quote=a.quote?'<p class="quote">'+a.quote+'</p>':'';
           var img=p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<span class="init">'+esc(a.init)+'</span><span class="glyph" aria-hidden="true">'+a.glyph+'</span>';
           return '<a class="card'+(big?' big':'')+' reveal" data-cat="'+catOf(p)+'" href="'+esc(p.url)+'" target="_blank" rel="noopener">'
             +'<div class="banner '+a.b+'">'+img+'</div><div class="body">'
-            +'<span class="tag'+(p.featured?' hot':'')+'">'+esc(tags)+'</span><h3>'+esc(p.title)+'</h3>'+quote
+            +'<span class="tag'+(p.featured?' hot':'')+'">'+tags+'</span><h3>'+esc(p.title)+'</h3>'+quote
             +'<p>'+esc(p.description)+'</p>'+feats
             +'<span class="visit">'+esc(a.visit)+' <span class="arr" aria-hidden="true">&#8599;</span><small>'+esc(host(p.url))+'</small></span>'
             +'</div></a>';
