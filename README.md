@@ -16,4 +16,4 @@ A single static `index.html` (no build step) with a light/dark theme toggle and 
 
 ## Deploy
 
-Connected to Vercel: every push to `main` deploys to production at https://by-m1ckey.vercel.app.
+Connected to Vercel: every push to `main` deploys to production at https://by-m1ckey.vercel.app. Auto-deploy verified on 2026-12-20.
