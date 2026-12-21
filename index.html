@@ -7,7 +7,7 @@
     <meta name="description" content="by M1ckey — Michael Samy Eshak's hub for apps, games, and websites: Bible Together, PocketLedger, Question Roulette, Guess the Number, MiKey Store, and more." />
     <link rel="icon" href="data:," />
     <title>by M1ckey — Michael Samy Eshak</title>
-    <script>try{var t=localStorage.getItem("by-m1ckey-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("by-m1ckey-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -156,6 +156,31 @@
       .card:hover .visit .arr{transform:translate(3px,-3px)}
       .visit small{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted)}
       .hidden{display:none !important}
+
+      /* ---------- Dynamic loading state ---------- */
+      .dynamic-skeleton{display:none}
+      .js [data-loading="true"] [data-dynamic-content]{display:none !important}
+      .js [data-loading="true"] .scroller-nav{visibility:hidden}
+      .js [data-loading="true"] .dynamic-skeleton{display:grid}
+      .js [data-loading="true"] .dynamic-skeleton.skeleton-scroller{display:flex}
+      .skeleton-card,.skeleton-skill,.skeleton-connect{background:var(--card);border:1px solid var(--line);
+        border-radius:18px;box-shadow:var(--shadow);overflow:hidden;animation:skeletonPulse 1.4s ease-in-out infinite}
+      .skeleton-scroller .skeleton-card{flex:0 0 min(400px,84vw);scroll-snap-align:start}
+      .skeleton-card{min-height:360px}
+      .skeleton-grid .skeleton-card{min-height:320px}
+      .sk-banner{height:140px;background:linear-gradient(135deg,var(--track),var(--accent-soft))}
+      .skeleton-grid .sk-banner{height:128px}
+      .sk-body{padding:20px}
+      .sk-line{height:14px;border-radius:999px;background:var(--track);margin-top:14px}
+      .sk-line.short{width:42%}
+      .sk-line.mid{width:68%}
+      .sk-line.title{height:22px;width:72%;margin-top:18px}
+      .sk-chips{display:flex;gap:8px;margin-top:18px}
+      .sk-chip{height:28px;width:82px;border-radius:999px;background:var(--accent-soft)}
+      .skeleton-skill{min-height:132px;padding:24px 26px;border-radius:16px}
+      .skeleton-connect{min-height:64px;border-radius:16px;padding:24px 22px}
+      @keyframes skeletonPulse{0%,100%{opacity:.58}50%{opacity:1}}
+      @media (prefers-reduced-motion:reduce){.skeleton-card,.skeleton-skill,.skeleton-connect{animation:none}}
       .scroller-wrap{position:relative}
       .scroller-nav{display:flex;gap:8px;justify-content:flex-end;margin:-8px 0 12px}
       .scroller-nav button{background:var(--card);border:1px solid var(--line);border-radius:50%;height:40px;width:40px;font-size:22px;line-height:1;color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -278,44 +303,50 @@
       </section>
 
       <!-- Featured -->
-      <section id="featured" data-section>
+      <section id="featured" data-section data-loading="true" aria-busy="true">
         <div class="sec-head"><h2>Featured</h2></div>
         <p class="sec-sub"><span class="ar" dir="rtl" lang="ar">أهم مشروعين عندي.</span></p>
-        <div class="scroller-wrap"><div class="scroller-nav"><button type="button" id="featPrev" aria-label="Scroll featured left">&#8249;</button><button type="button" id="featNext" aria-label="Scroll featured right">&#8250;</button></div><div class="scroller" id="gridFeatured" tabindex="0" aria-label="Featured projects, scroll horizontally">
+        <div class="dynamic-skeleton scroller skeleton-scroller" aria-hidden="true">
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line title"></div><div class="sk-line"></div><div class="sk-line mid"></div><div class="sk-chips"><span class="sk-chip"></span><span class="sk-chip"></span></div></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line title"></div><div class="sk-line"></div><div class="sk-line mid"></div><div class="sk-chips"><span class="sk-chip"></span><span class="sk-chip"></span></div></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line title"></div><div class="sk-line"></div><div class="sk-line mid"></div><div class="sk-chips"><span class="sk-chip"></span><span class="sk-chip"></span></div></div></div>
+        </div>
+        <div class="scroller-wrap" data-dynamic-content><div class="scroller-nav"><button type="button" id="featPrev" aria-label="Scroll featured left">&#8249;</button><button type="button" id="featNext" aria-label="Scroll featured right">&#8250;</button></div><div class="scroller" id="gridFeatured" tabindex="0" aria-label="Featured projects, scroll horizontally">
+          <a class="card big reveal" data-cat="web" href="https://mickey-store-egypt.vercel.app" target="_blank" rel="noopener">
+            <div class="banner b-store"><img src="https://i.postimg.cc/50fYYSVh/mikey-store.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="body">
+              <span class="tag hot">Store &middot; Web</span>
+              <h3>MiKey Store</h3>
+              <p>A digital games &amp; gift cards store — Steam orders, software, and more.</p>
+              <span class="visit">Visit store <span class="arr" aria-hidden="true">&#8599;</span><small>mickey-store-egypt.vercel.app</small></span>
+            </div>
+          </a>
           <a class="card big reveal" data-cat="apps" href="https://bible-together-by-m1ckey.vercel.app" target="_blank" rel="noopener">
-            <div class="banner b-bible"><span class="init">BT</span><span class="glyph" aria-hidden="true">&#10013;</span></div>
+            <div class="banner b-bible"><img src="https://i.postimg.cc/1zGV3Yk9/bible-together.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
             <div class="body">
               <span class="tag hot">App &middot; Community</span>
               <h3>Bible Together</h3>
               <p class="quote">&ldquo;Read together. Grow together.&rdquo;</p>
-              <p>A bilingual Arabic/English Bible reading community &mdash; daily readings, the Synaxarium, reading groups, highlights &amp; notes, and offline reading, focused on spiritual growth without competitive rankings.</p>
+              <p>A bilingual Arabic/English Bible reading community — daily readings, the Synaxarium, reading groups, highlights &amp; notes, and offline reading, focused on spiritual growth without competitive rankings.</p>
               <div class="feats"><span>Daily readings</span><span>Synaxarium</span><span>Groups</span><span>Arabic / English</span><span>Offline</span></div>
               <span class="visit">Visit Bible Together <span class="arr" aria-hidden="true">&#8599;</span><small>bible-together-by-m1ckey.vercel.app</small></span>
             </div>
           </a>
           <a class="card big reveal" data-cat="apps" href="https://pocketledger-by-m1ckey.vercel.app" target="_blank" rel="noopener">
-            <div class="banner b-pocket"><span class="init">PL</span><span class="glyph" aria-hidden="true">&#8372;</span></div>
+            <div class="banner b-pocket"><img src="https://i.postimg.cc/nhvh4900/pocketledger-cover.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
             <div class="body">
               <span class="tag hot">App &middot; Finance</span>
               <h3>PocketLedger</h3>
-              <p class="quote">Your money, in your pocket.</p>
-              <p>A privacy-first personal finance app for web and Android &mdash; budgets, savings goals, AI receipt scanning, and one account that restores everything.</p>
+              <p class="quote">&ldquo;Your money, in your pocket.&rdquo;</p>
+              <p>A privacy-first personal finance app for web and Android — budgets, savings goals, AI receipt scanning, and one account that restores everything.</p>
               <div class="feats"><span>Web + Android</span><span>Budgets &amp; goals</span><span>AI receipt OCR</span><span>Account sync</span></div>
               <span class="visit">Visit PocketLedger <span class="arr" aria-hidden="true">&#8599;</span><small>pocketledger-by-m1ckey.vercel.app</small></span>
             </div>
           </a>
-        </div></div>
-      </section>
-
-      <!-- Games -->
-      <section id="games" data-section>
-        <div class="sec-head"><h2>Games</h2></div>
-        <p class="sec-sub">Made to play with friends &mdash; on one phone or online. <span class="ar" dir="rtl" lang="ar">العب مع صحابك.</span></p>
-        <div class="grid" id="gridGames">
-          <a class="card reveal" data-cat="games" href="https://question-roulette-by-m1ckey.vercel.app" target="_blank" rel="noopener">
-            <div class="banner b-roulette"><span class="init">QR</span><span class="glyph" aria-hidden="true">?</span></div>
+          <a class="card big reveal" data-cat="games" href="https://question-roulette-by-m1ckey.vercel.app" target="_blank" rel="noopener">
+            <div class="banner b-roulette"><img src="https://i.postimg.cc/hGLQt3k4/question-roulette.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
             <div class="body">
-              <span class="tag">Game &middot; Party</span>
+              <span class="tag hot">Game &middot; Party</span>
               <h3>Question Roulette</h3>
               <p class="quote">&ldquo;One question. One chance. No dodging.&rdquo;</p>
               <p>A party question game with Arabic question packs, online rooms, and a finger-picker mode that chooses who answers next.</p>
@@ -323,34 +354,57 @@
               <span class="visit">Play now <span class="arr" aria-hidden="true">&#8599;</span><small>question-roulette-by-m1ckey.vercel.app</small></span>
             </div>
           </a>
-          <a class="card reveal" data-cat="games" href="https://guess-the-number-by-m1ckey.vercel.app" target="_blank" rel="noopener">
-            <div class="banner b-guess"><span class="init">42</span><span class="glyph" aria-hidden="true">#</span></div>
+          <a class="card big reveal" data-cat="games" href="https://guess-the-number-by-m1ckey.vercel.app" target="_blank" rel="noopener">
+            <div class="banner b-guess"><img src="https://i.postimg.cc/DZ7JJPTt/guess-the-number.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
             <div class="body">
-              <span class="tag">Game</span>
+              <span class="tag hot">Game &middot; Party</span>
               <h3>Guess the Number</h3>
-              <p class="quote">How fast can you crack it?</p>
-              <p>Guess secret numbers solo, share a phone with a friend, or invite someone to play online.</p>
+              <p class="quote">&ldquo;How fast can you crack it?&rdquo;</p>
+              <p>Guess secret numbers solo, share a phone, or invite a friend online.</p>
               <div class="feats"><span>Solo</span><span>Same phone</span><span>Online</span></div>
               <span class="visit">Play now <span class="arr" aria-hidden="true">&#8599;</span><small>guess-the-number-by-m1ckey.vercel.app</small></span>
             </div>
           </a>
-        </div>
+          <a class="card big reveal" data-cat="games" href="https://khed3a-by-m1ckey.vercel.app" target="_blank" rel="noopener">
+            <div class="banner b-generic"><img src="https://i.postimg.cc/dVb5hBBR/url-https-khed3a-by-m1ckey-vercel-app-screenshot-true-meta-false-embed-screenshot-url-vi.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="body">
+              <span class="tag hot">Game &middot; Party</span>
+              <h3>Khed3a</h3>
+              <p class="quote">&ldquo;Who falls for the trick?&rdquo;</p>
+              <p>Fast Arabic riddle battles — 15 seconds per question. Play solo offline, pass one phone around friends, or race them in live online rooms.</p>
+              <div class="feats"><span>Solo offline</span><span>Same phone</span><span>Online rooms</span><span>48 riddles</span></div>
+              <span class="visit">Play now <span class="arr" aria-hidden="true">&#8599;</span><small>khed3a-by-m1ckey.vercel.app</small></span>
+            </div>
+          </a>
+          <a class="card big reveal" data-cat="games" href="https://elso7ab-party-by-m1ckey.vercel.app" target="_blank" rel="noopener">
+            <div class="banner b-generic"><img src="https://pjgemzysdqukbgyfxspv.supabase.co/storage/v1/object/public/portfolio-assets/7dc04ad9-e1fa-40a6-84e5-70b3f4f616f6.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="body">
+              <span class="tag hot">Game &middot; Party</span>
+              <h3>Elso7ab Party</h3>
+              <p>Arabic party-game platform by m1ckey — Autobus Complete and Trivia Wager online rooms for friends, with solo and pass-the-phone modes.</p>
+              <span class="visit">Play now <span class="arr" aria-hidden="true">&#8599;</span><small>elso7ab-party-by-m1ckey.vercel.app</small></span>
+            </div>
+          </a>
+        </div></div>
+      </section>
+
+      <!-- Games -->
+      <section id="games" data-section class="hidden" data-loading="true" aria-busy="true">
+        <div class="sec-head"><h2>Games</h2></div>
+        <p class="sec-sub">Made to play with friends &mdash; on one phone or online. <span class="ar" dir="rtl" lang="ar">العب مع صحابك.</span></p>
+        <div class="grid" id="gridGames" data-dynamic-content></div>
       </section>
 
       <!-- Websites & Stores -->
-      <section id="websites" data-section>
+      <section id="websites" data-section data-loading="true" aria-busy="true">
         <div class="sec-head"><h2>Websites &amp; Stores</h2></div>
         <p class="sec-sub">Stores, web apps, and my CV &mdash; everything else I run on the web.</p>
-        <div class="grid three" id="gridWeb">
-          <a class="card reveal" data-cat="web" href="https://mickey-store-egypt.vercel.app" target="_blank" rel="noopener">
-            <div class="banner b-store"><span class="init">MS</span><span class="glyph" aria-hidden="true">&#9733;</span></div>
-            <div class="body">
-              <span class="tag">Store</span>
-              <h3>MiKey Store</h3>
-              <p>A digital games &amp; gift cards store &mdash; Steam orders, software, and more.</p>
-              <span class="visit">Visit store <span class="arr" aria-hidden="true">&#8599;</span></span>
-            </div>
-          </a>
+        <div class="dynamic-skeleton grid three skeleton-grid" aria-hidden="true">
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line title"></div><div class="sk-line"></div><div class="sk-line mid"></div><div class="sk-chips"><span class="sk-chip"></span><span class="sk-chip"></span></div></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line title"></div><div class="sk-line"></div><div class="sk-line mid"></div><div class="sk-chips"><span class="sk-chip"></span><span class="sk-chip"></span></div></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line title"></div><div class="sk-line"></div><div class="sk-line mid"></div><div class="sk-chips"><span class="sk-chip"></span><span class="sk-chip"></span></div></div></div>
+        </div>
+        <div class="grid three" id="gridWeb" data-dynamic-content>
           <a class="card reveal" id="cvCard" data-cat="web" href="https://msickey-personal-cv.vercel.app" target="_blank" rel="noopener">
             <div class="banner b-cv"><span class="init">CV</span><span class="glyph" aria-hidden="true">M.</span></div>
             <div class="body">
@@ -364,10 +418,14 @@
       </section>
 
       <!-- Skills -->
-      <section id="skills">
+      <section id="skills" data-loading="true" aria-busy="true">
         <div class="sec-head"><h2>Skills</h2></div>
         <p class="sec-sub">The stack behind everything on this page.</p>
-        <div class="skills" id="skillsGrid">
+        <div class="dynamic-skeleton skills skeleton-skills" aria-hidden="true">
+          <div class="skeleton-skill"><div class="sk-line mid"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+          <div class="skeleton-skill"><div class="sk-line mid"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+        </div>
+        <div class="skills" id="skillsGrid" data-dynamic-content>
           <div class="skill reveal">
             <div class="row"><h3>JavaScript / TypeScript</h3><span class="pct">95%</span></div>
             <p>Modern ES6+, TypeScript, Node.js ecosystem.</p>
@@ -379,31 +437,37 @@
             <div class="track"><div class="fill" style="width:90%"></div></div>
           </div>
         </div>
-        <div class="tools">
+        <div class="tools" data-dynamic-content>
           <b>Also building with</b>
           <span>Supabase</span><span>Vercel</span><span>Android</span><span>GitHub</span>
         </div>
       </section>
 
       <!-- Connect -->
-      <section id="connect">
+      <section id="connect" data-loading="true" aria-busy="true">
         <div class="sec-head"><h2>Let&rsquo;s Connect</h2></div>
         <p class="sec-sub">Find me, follow the projects, or just say hi. <span class="ar" dir="rtl" lang="ar">كلمني في أي وقت.</span></p>
-        <div class="connect" id="connectGrid">
-          <a href="https://github.com/mickeytech12321" target="_blank" rel="noopener">
-            <span><span class="name">GitHub &mdash; projects</span><span class="sub">@mickeytech12321</span></span>
-            <span class="arr" aria-hidden="true">&#8599;</span>
-          </a>
-          <a href="https://github.com/michael-samy-dev" target="_blank" rel="noopener">
-            <span><span class="name">GitHub &mdash; profile</span><span class="sub">@michael-samy-dev</span></span>
-            <span class="arr" aria-hidden="true">&#8599;</span>
-          </a>
-          <a href="https://linkedin.com/in/michael-samy-eshak-3ab61a397" target="_blank" rel="noopener">
-            <span><span class="name">LinkedIn</span><span class="sub">Michael Samy Eshak</span></span>
-            <span class="arr" aria-hidden="true">&#8599;</span>
-          </a>
-          <a href="https://facebook.com/profile.php?id=61585707541572" target="_blank" rel="noopener">
+        <div class="dynamic-skeleton connect skeleton-connect-grid" aria-hidden="true">
+          <div class="skeleton-connect"><div class="sk-line mid"></div><div class="sk-line short"></div></div>
+          <div class="skeleton-connect"><div class="sk-line mid"></div><div class="sk-line short"></div></div>
+          <div class="skeleton-connect"><div class="sk-line mid"></div><div class="sk-line short"></div></div>
+          <div class="skeleton-connect"><div class="sk-line mid"></div><div class="sk-line short"></div></div>
+        </div>
+        <div class="connect" id="connectGrid" data-dynamic-content>
+          <a href="https://www.facebook.com/Michael.Mickey.010" target="_blank" rel="noopener">
             <span><span class="name">Facebook</span><span class="sub">Say hello</span></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="https://wa.me/+201122948837" target="_blank" rel="noopener">
+            <span><span class="name">WhatsApp</span><span class="sub">Chat with me</span></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="https://github.com/mickeytech12321" target="_blank" rel="noopener">
+            <span><span class="name">GitHub (projects)</span><span class="sub">@mickeytech12321</span></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="https://www.linkedin.com/in/msickey12321/" target="_blank" rel="noopener">
+            <span><span class="name">LinkedIn</span><span class="sub">Michael Samy Eshak</span></span>
             <span class="arr" aria-hidden="true">&#8599;</span>
           </a>
         </div>
@@ -450,7 +514,7 @@
         /* Shared database (Supabase): projects/skills/socials render from the
            same tables the CV reads. Static HTML above is the fallback. */
         var SB={url:'https://pjgemzysdqukbgyfxspv.supabase.co',key:'sb_publishable_U4Vw3BS_ZSE56kPeo2x_qw_iM62KWa2'};
-        function sbGet(path){return fetch(SB.url+'/rest/v1/'+path,{headers:{apikey:SB.key}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+        function sbGet(path){var controller=window.AbortController?new AbortController():null;var timer=controller?setTimeout(function(){controller.abort()},4000):null;var options={headers:{apikey:SB.key}};if(controller)options.signal=controller.signal;return fetch(SB.url+'/rest/v1/'+path,options).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(data){if(timer)clearTimeout(timer);return data}).catch(function(e){if(timer)clearTimeout(timer);throw e})}
         function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
         function host(u){try{return new URL(u).hostname}catch(e){return ''}}
         function initials(t){return String(t||'?').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
@@ -472,8 +536,11 @@
             +'</div></a>';
         }
         function reapplyFilter(){var b=document.querySelector('.filters button[aria-pressed="true"]');if(b)b.click()}
+        function settleSection(id){var s=document.getElementById(id);if(!s)return;s.removeAttribute('data-loading');s.setAttribute('aria-busy','false');s.querySelectorAll('.dynamic-skeleton').forEach(function(el){el.remove()})}
+        function settleSections(ids){ids.forEach(settleSection)}
+        function revealProjectFallback(){var f=document.querySelectorAll('#gridFeatured [data-cat]'),g=document.querySelectorAll('#gridGames [data-cat]');document.getElementById('featured').classList.toggle('hidden',!f.length);document.getElementById('games').classList.toggle('hidden',!g.length);settleSections(['featured','games','websites']);reapplyFilter()}
         sbGet('projects?published=eq.true&show_on_hub=eq.true&order=sort_order&select=slug,title,description,quote,url,tags,feats,category,featured,image_url').then(function(rows){
-          if(!rows.length)return;
+          if(!rows.length){revealProjectFallback();return;}
           var f=rows.filter(function(p){return p.featured}), g=rows.filter(function(p){return !p.featured&&p.category==='game'}), w=rows.filter(function(p){return !p.featured&&p.category!=='game'});
           var gf=document.getElementById('gridFeatured'), gg=document.getElementById('gridGames'), gw=document.getElementById('gridWeb');
           gf.innerHTML=f.map(function(p){return card(p,true)}).join('');
@@ -481,17 +548,19 @@
           var cv=document.getElementById('cvCard');gw.innerHTML=w.map(function(p){return card(p,false)}).join('');if(cv)gw.appendChild(cv);
           document.getElementById('featured').classList.toggle('hidden',!f.length);
           document.getElementById('games').classList.toggle('hidden',!g.length);
+          settleSections(['featured','games','websites']);
           reapplyFilter();
-        }).catch(function(){});
+        }).catch(function(){revealProjectFallback()});
         sbGet('skills?published=eq.true&show_on_hub=eq.true&order=sort_order&select=name,level,description').then(function(rows){
-          if(!rows.length)return;
+          if(!rows.length){settleSection('skills');return;}
           document.getElementById('skillsGrid').innerHTML=rows.map(function(s){
             var lv=Math.max(0,Math.min(100,Number(s.level)||0));
             return '<div class="skill reveal"><div class="row"><h3>'+esc(s.name)+'</h3><span class="pct">'+lv+'%</span></div><p>'+esc(s.description)+'</p><div class="track"><div class="fill" style="width:'+lv+'%"></div></div></div>';
           }).join('');
-        }).catch(function(){});
+          settleSection('skills');
+        }).catch(function(){settleSection('skills')});
         sbGet('socials?published=eq.true&show_on_hub=eq.true&order=sort_order&select=label,url').then(function(rows){
-          if(!rows.length)return;
+          if(!rows.length){settleSection('connect');return;}
           document.getElementById('connectGrid').innerHTML=rows.map(function(s){
             var sub='Say hello', m;
             if(/github/i.test(s.label)){m=/github\.com\/([^/]+)/.exec(s.url);sub=m?'@'+m[1]:'GitHub'}
@@ -499,7 +568,8 @@
             else if(/whatsapp/i.test(s.label))sub='Chat with me';
             return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener"><span><span class="name">'+esc(s.label)+'</span><span class="sub">'+esc(sub)+'</span></span><span class="arr" aria-hidden="true">&#8599;</span></a>';
           }).join('');
-        }).catch(function(){});
+          settleSection('connect');
+        }).catch(function(){settleSection('connect')});
 
         /* Scrollspy */
         var links={};
